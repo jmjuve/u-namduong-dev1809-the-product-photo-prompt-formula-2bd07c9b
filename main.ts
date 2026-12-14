@@ -2,7 +2,7 @@
 // Idea: lock every photographic decision once, so a seller only ever
 // swaps the product (and optionally one prop). Nothing else is rewritten,
 // which is what makes the same formula work for the next listing too.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const entry = [
   "FORMULA (swap brackets only):",
@@ -25,5 +25,6 @@ const entry = [
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry + "\n", { mode: 0o644 });
+chmodSync("/output/entry.txt", 0o644); // umask can mask the create mode
 console.log(entry);
 console.log(`chars=${entry.length} words=${entry.split(/\s+/).length}`);
